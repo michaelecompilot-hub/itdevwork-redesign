@@ -15,7 +15,7 @@
   --color-peach: #ffbc7d;
   --color-night: #02181a;
 
-  --font-sans: var(--font-dm-sans), ui-sans-system, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 
   --animate-marquee: marquee 38s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
@@ -25,20 +25,40 @@
   --animate-spin-slow: spin 14s linear infinite;
 
   @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
   }
   @keyframes pulse-soft {
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.06); }
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
   }
   @keyframes shine {
-    from { background-position: 200% center; }
-    to { background-position: -200% center; }
+    from {
+      background-position: 200% center;
+    }
+    to {
+      background-position: -200% center;
+    }
   }
 }
 
@@ -46,7 +66,8 @@ html {
   scroll-behavior: smooth;
 }
 
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 .lenis.lenis-smooth {
@@ -85,15 +106,21 @@ body {
 
 /* Dotted grid texture used on dark sections */
 .bg-grid-dark {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+  background-image: linear-gradient(
+      to right,
+      rgb(255 255 255 / 0.055) 1px,
+      transparent 1px
+    ),
     linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
 .bg-grid-light {
-  background-image:
-    linear-gradient(to right, rgb(0 71 71 / 0.05) 1px, transparent 1px),
+  background-image: linear-gradient(
+      to right,
+      rgb(0 71 71 / 0.05) 1px,
+      transparent 1px
+    ),
     linear-gradient(to bottom, rgb(0 71 71 / 0.05) 1px, transparent 1px);
   background-size: 44px 44px;
 }
@@ -116,7 +143,9 @@ body {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
