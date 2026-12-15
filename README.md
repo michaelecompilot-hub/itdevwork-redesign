@@ -53,6 +53,15 @@ Typography: **DM Sans** (the original site's font), loaded via `next/font`.
 - Every section heading, card and checklist item reveals on scroll with staggered springs
 - Fully respects `prefers-reduced-motion`
 
+## Images
+
+Section photography lives in `public/images/` (served at `/images/...`, optimized with
+`next/image`): Why-Us team panel, the three AI Spotlight cards, Contact, Careers hero
+background, and per-category banners on service detail pages (`service-build`,
+`service-support`, `service-teams`, `service-growth`). Photos are from Unsplash
+(free to use, downloaded locally — not hotlinked). Swap any file in that folder to
+replace an image; keep the same filename.
+
 ## Contact form
 
 The form validates inputs and opens the visitor's email app addressed to

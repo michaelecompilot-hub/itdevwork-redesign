@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Bot, Check, TerminalSquare } from "lucide-react";
 import Reveal from "./Reveal";
@@ -96,7 +97,24 @@ export default function WhyUs() {
           <Reveal delay={0.15} y={40}>
             <div className="relative">
               <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-mint via-white to-accent/20" aria-hidden />
-              <div className="relative overflow-hidden rounded-[2rem] border border-deep/10 bg-white p-8 shadow-2xl shadow-deep/15">
+              <div className="relative overflow-hidden rounded-[2rem] border border-deep/10 bg-white shadow-2xl shadow-deep/15">
+                <div className="relative h-52 sm:h-64">
+                  <Image
+                    src="/images/why-us-team.jpg"
+                    alt="The ITDevWork team collaborating around a table with laptops"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    className="object-cover"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                    aria-hidden
+                  />
+                  <p className="absolute bottom-4 left-6 text-sm font-bold text-white">
+                    The team behind your transformation
+                  </p>
+                </div>
+                <div className="p-8 pt-7">
                 <div className="flex items-center gap-3">
                   <span className="grid size-12 place-items-center rounded-2xl bg-deep text-accent">
                     <Bot className="size-6" />
@@ -145,6 +163,7 @@ export default function WhyUs() {
                     <span className="text-white/40">tested, supported, scaling</span>
                     <span className="animate-pulse">▍</span>
                   </motion.p>
+                </div>
                 </div>
               </div>
 

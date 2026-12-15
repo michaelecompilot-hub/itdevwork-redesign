@@ -1,10 +1,30 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { getService, services } from "@/data/services";
 import Reveal from "@/components/Reveal";
+
+const categoryImages: Record<string, { src: string; alt: string }> = {
+  Build: {
+    src: "/images/service-build.jpg",
+    alt: "Developers building software in a bright modern office",
+  },
+  "Support & Ops": {
+    src: "/images/service-support.jpg",
+    alt: "Cloud server infrastructure with glowing status lights",
+  },
+  "Teams & Finance": {
+    src: "/images/service-teams.jpg",
+    alt: "Professionals planning team and finance work with laptops and documents",
+  },
+  Growth: {
+    src: "/images/service-growth.jpg",
+    alt: "Video editing timeline on a production monitor",
+  },
+};
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -104,6 +124,25 @@ async function ServiceDetail({
                   {t}
                 </span>
               ))}
+            </div>
+          </Reveal>
+          <Reveal delay={0.38} y={36}>
+            <div className="relative mt-14 h-72 max-w-4xl overflow-hidden rounded-[2rem] shadow-2xl shadow-black/40 ring-1 ring-white/20 sm:h-80">
+              <Image
+                src={categoryImages[service.category].src}
+                alt={categoryImages[service.category].alt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-cover"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
+                aria-hidden
+              />
+              <span className="absolute bottom-5 left-5 grid size-14 place-items-center rounded-2xl bg-accent text-deep shadow-xl shadow-black/30">
+                <Icon className="size-7" strokeWidth={2} />
+              </span>
             </div>
           </Reveal>
         </div>

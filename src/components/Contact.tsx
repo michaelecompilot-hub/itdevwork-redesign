@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Mail, Send } from "lucide-react";
 import { services } from "@/data/services";
@@ -11,7 +12,13 @@ const inputCls =
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", service: "", message: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    service: "",
+    message: "",
+  });
 
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -19,24 +26,35 @@ export default function Contact() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const subject = encodeURIComponent(
-      `New project enquiry${form.service ? ` — ${form.service}` : ""}`,
+      `New project enquiry${form.service ? ` — ${form.service}` : ""}`
     );
     const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || "—"}\nInterested in: ${form.service || "—"}\n\nHow can we help?\n${form.message}`,
+      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${
+        form.phone || "—"
+      }\nInterested in: ${form.service || "—"}\n\nHow can we help?\n${
+        form.message
+      }`
     );
     window.location.href = `mailto:info@itdevwork.com?subject=${subject}&body=${body}`;
     setSent(true);
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-20 overflow-hidden bg-smoke py-28">
-      <div className="bg-grid-light absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_80%_20%,black,transparent)]" aria-hidden />
+    <section
+      id="contact"
+      className="relative scroll-mt-20 overflow-hidden bg-smoke py-28"
+    >
+      <div
+        className="bg-grid-light absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_80%_20%,black,transparent)]"
+        aria-hidden
+      />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
         {/* Copy side */}
         <div>
           <Reveal>
             <span className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.22em] text-deep uppercase">
-              <span className="h-[2px] w-9 bg-accent" /> Let&apos;s work together
+              <span className="h-[2px] w-9 bg-accent" /> Let&apos;s work
+              together
             </span>
           </Reveal>
           <Reveal delay={0.08}>
@@ -46,8 +64,8 @@ export default function Contact() {
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-grey">
-              Get in touch with our team to discuss your project and explore how we can help you
-              achieve your digital goals.
+              Get in touch with our team to discuss your project and explore how
+              we can help you achieve your digital goals.
             </p>
           </Reveal>
           <Reveal delay={0.24}>
@@ -62,7 +80,9 @@ export default function Contact() {
                 <span className="block text-xs font-bold tracking-wider text-grey uppercase">
                   Email us directly
                 </span>
-                <span className="font-extrabold text-deep">info@itdevwork.com</span>
+                <span className="font-extrabold text-deep">
+                  info@itdevwork.com
+                </span>
               </span>
               <ArrowRight className="ml-2 size-5 text-accent-dark transition-transform group-hover:translate-x-1" />
             </a>
@@ -76,7 +96,8 @@ export default function Contact() {
                 "A clear next-step plan, transparent pricing scope",
               ].map((t) => (
                 <li key={t} className="flex items-center gap-2.5">
-                  <CheckCircle2 className="size-5 shrink-0 text-accent-dark" /> {t}
+                  <CheckCircle2 className="size-5 shrink-0 text-accent-dark" />{" "}
+                  {t}
                 </li>
               ))}
             </ul>
@@ -99,16 +120,24 @@ export default function Contact() {
                   <motion.span
                     initial={{ scale: 0, rotate: -30 }}
                     animate={{ scale: 1, rotate: 0 }}
-                    transition={{ type: "spring", stiffness: 260, damping: 15, delay: 0.1 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 260,
+                      damping: 15,
+                      delay: 0.1,
+                    }}
                     className="grid size-20 place-items-center rounded-full bg-mint text-accent-dark"
                   >
                     <CheckCircle2 className="size-10" />
                   </motion.span>
-                  <h3 className="mt-6 text-2xl font-extrabold text-deep">Message on its way!</h3>
+                  <h3 className="mt-6 text-2xl font-extrabold text-deep">
+                    Message on its way!
+                  </h3>
                   <p className="mt-3 max-w-sm leading-relaxed text-grey">
-                    Your email app should have opened with your enquiry addressed to{" "}
-                    <strong className="text-deep">info@itdevwork.com</strong>. Hit send there and
-                    we&apos;ll reply within one business day.
+                    Your email app should have opened with your enquiry
+                    addressed to{" "}
+                    <strong className="text-deep">info@itdevwork.com</strong>.
+                    Hit send there and we&apos;ll reply within one business day.
                   </p>
                   <button
                     onClick={() => setSent(false)}
@@ -127,22 +156,53 @@ export default function Contact() {
                 >
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="block">
-                      <span className="mb-2 block text-sm font-bold text-deep">Full name *</span>
-                      <input required value={form.name} onChange={set("name")} placeholder="Jane Smith" className={inputCls} />
+                      <span className="mb-2 block text-sm font-bold text-deep">
+                        Full name *
+                      </span>
+                      <input
+                        required
+                        value={form.name}
+                        onChange={set("name")}
+                        placeholder="Jane Smith"
+                        className={inputCls}
+                      />
                     </label>
                     <label className="block">
-                      <span className="mb-2 block text-sm font-bold text-deep">Email *</span>
-                      <input required type="email" value={form.email} onChange={set("email")} placeholder="jane@company.com" className={inputCls} />
+                      <span className="mb-2 block text-sm font-bold text-deep">
+                        Email *
+                      </span>
+                      <input
+                        required
+                        type="email"
+                        value={form.email}
+                        onChange={set("email")}
+                        placeholder="jane@company.com"
+                        className={inputCls}
+                      />
                     </label>
                   </div>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="block">
-                      <span className="mb-2 block text-sm font-bold text-deep">Phone</span>
-                      <input value={form.phone} onChange={set("phone")} placeholder="+1 555 000 0000" className={inputCls} />
+                      <span className="mb-2 block text-sm font-bold text-deep">
+                        Phone
+                      </span>
+                      <input
+                        value={form.phone}
+                        onChange={set("phone")}
+                        placeholder="+1 555 000 0000"
+                        className={inputCls}
+                      />
                     </label>
                     <label className="block">
-                      <span className="mb-2 block text-sm font-bold text-deep">Interested in *</span>
-                      <select required value={form.service} onChange={set("service")} className={inputCls}>
+                      <span className="mb-2 block text-sm font-bold text-deep">
+                        Interested in *
+                      </span>
+                      <select
+                        required
+                        value={form.service}
+                        onChange={set("service")}
+                        className={inputCls}
+                      >
                         <option value="" disabled>
                           Select a service
                         </option>
@@ -156,7 +216,9 @@ export default function Contact() {
                     </label>
                   </div>
                   <label className="block">
-                    <span className="mb-2 block text-sm font-bold text-deep">How can we help? *</span>
+                    <span className="mb-2 block text-sm font-bold text-deep">
+                      How can we help? *
+                    </span>
                     <textarea
                       required
                       rows={4}
@@ -176,8 +238,8 @@ export default function Contact() {
                     Submit enquiry
                   </motion.button>
                   <p className="text-center text-xs text-grey">
-                    Submitting opens your email app addressed to info@itdevwork.com — no data is
-                    stored on this site.
+                    Submitting opens your email app addressed to
+                    info@itdevwork.com — no data is stored on this site.
                   </p>
                 </motion.form>
               )}

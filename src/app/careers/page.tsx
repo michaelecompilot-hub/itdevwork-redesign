@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Globe2, GraduationCap, HeartHandshake, Laptop } from "lucide-react";
 import Reveal from "@/components/Reveal";
@@ -40,6 +41,18 @@ export default function CareersPage() {
         className="relative overflow-hidden pt-44 pb-20 text-white"
         style={{ backgroundImage: "linear-gradient(300deg, #000000 38%, #004747 100%)" }}
       >
+        <Image
+          src="/images/careers-team.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-40"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-black/60 via-deep/70 to-deep"
+          aria-hidden
+        />
         <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_30%,black,transparent)]" aria-hidden />
         <div className="absolute -top-20 right-1/4 size-72 rounded-full bg-accent/20 blur-[120px]" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
