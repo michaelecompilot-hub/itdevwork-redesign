@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ITDevWork — Redesigned Website
 
-## Getting Started
+A modern redesign of [itdevwork.com](https://itdevwork.com/), rebuilt with **Next.js 16**
+(App Router), **Tailwind CSS v4**, **Framer Motion** and **Lenis** smooth scrolling.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Brand palette (preserved from the original site)
 
-## Learn More
+Extracted from the original site's Elementor global kit (`post-7.css`):
 
-To learn more about Next.js, take a look at the following resources:
+| Token       | Hex       | Usage                              |
+|-------------|-----------|------------------------------------|
+| `deep`      | `#004747` | Primary dark teal (hero, footer)   |
+| `pine`      | `#1F5445` | Secondary green-teal               |
+| `accent`    | `#6DCB56` | CTA green, highlights              |
+| `alert`     | `#DC2626` | Red accent                         |
+| `mint`      | `#EEF5F0` | Pale section backgrounds           |
+| `smoke`     | `#F9FAFB` | Services section background        |
+| `grey`      | `#54595F` | Body text                          |
+| `peach`     | `#FFBC7D` | Warm accent                        |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Typography: **DM Sans** (the original site's font), loaded via `next/font`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+- `src/app/page.tsx` — homepage composing all sections
+- `src/app/services/[slug]/page.tsx` — statically generated detail page for each of the 16 services
+- `src/app/careers/page.tsx` — careers page
+- `src/data/services.ts` — single source of truth for all 16 services (nav, grid, footer, detail pages, contact form)
+- `src/components/` — `Navbar` (mega-menu + scroll progress), `Hero`, `Marquee`, `Services`
+  (animated category filtering + 3D-tilt cards), `WhyUs`, `Process` (scroll-linked timeline),
+  `AiSpotlight`, `Engagement`, `Contact`, `Footer`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Animation highlights
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Lenis inertial smooth scrolling with smooth anchor navigation
+- Hero: word-by-word 3D headline reveal, mouse-parallax orbs, tilting dashboard card, floating badges
+- Services: spring-animated filter pill + layout-animated grid reflow, cursor-tracking card glow
+- Process: scroll-progress timeline (horizontal on desktop, vertical on mobile)
+- Every section heading, card and checklist item reveals on scroll with staggered springs
+- Fully respects `prefers-reduced-motion`
+
+## Contact form
+
+The form validates inputs and opens the visitor's email app addressed to
+`info@itdevwork.com` with the enquiry pre-filled (no backend/storage on this site).
+To wire a real endpoint later, replace the `mailto:` construction in
+`src/components/Contact.tsx` `onSubmit` with a `fetch` call.
